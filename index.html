@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BASKA | Basquete de rua</title>
+<meta name="description" content="BASKA: basquete de rua em pixel art. Explore a cidade, desafie as gangues das quadras e ganhe respeito.">
+<!-- Fontes: Pixelify Sans (títulos e interface) e VT323 (textos), as duas pixeladas como a UI do jogo -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=VT323&display=swap" rel="stylesheet">
+<style>
+/*
+  VOICE:  barulhenta e confiante, como uma tela de menu de jogo de luta / Persona.
+  IDEA:   a página se comporta como o próprio menu do BASKA (faixas inclinadas, seta amarela, placas de nome).
+  PICTURE: o protagonista camisa 11 sobre fundo roxo com retícula e estilhaços verde-limão.
+  COLOUR/TYPE: roxo escuro dominante, verde do uniforme como apoio, limão e amarelo como destaque; Pixelify Sans + VT323.
+  LAYOUT: menu à esquerda + herói à direita, depois telas em moldura CRT, elenco em cartas e faixa "VS" para jogar.
+*/
+
+/* ===== CORES DO JOGO (troque aqui para mudar a página inteira) ===== */
+:root{
+  color-scheme:dark;
+  --roxo-noite:#170b29;  /* fundo principal */
+  --roxo-escuro:#2a1546; /* placas e caixas de texto */
+  --roxo:#6a2fd1;        /* roxo forte do logo */
+  --lavanda:#a990e6;     /* roxo claro das faixas do menu */
+  --verde:#1fb55c;       /* verde do uniforme */
+  --verde-escuro:#0d6b38;
+  --limao:#aaf02c;       /* contorno verde-limão */
+  --amarelo:#f6c81e;     /* seta de seleção e rótulos */
+  --vermelho:#d22a3c;    /* time adversário */
+  --branco:#f5f2ff;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--roxo-noite);color:var(--branco);font:21px/1.35 "VT323",monospace;overflow-x:clip}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+h1,h2,h3{font-family:"Pixelify Sans",sans-serif;margin:0;line-height:1.05;text-wrap:balance}
+.band{padding:clamp(40px,6vw,88px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+:focus-visible{outline:3px solid var(--amarelo);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<!-- ================= BARRA DE NAVEGAÇÃO ================= -->
+<style>
+.nav{position:sticky;top:0;z-index:50;background:var(--roxo-noite);border-bottom:4px solid var(--limao)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px max(5vw,16px);flex-wrap:wrap}
+.nav-logo{font:700 28px "Pixelify Sans";font-style:italic;text-decoration:none;color:var(--branco);text-shadow:3px 3px 0 var(--roxo)}
+.nav ul{display:flex;gap:6px;list-style:none;margin:0;padding:0;flex-wrap:wrap}
+.nav ul a{display:block;padding:8px 14px;text-decoration:none;font:500 18px "Pixelify Sans";transform:skewX(-12deg);transition:background .15s}
+.nav ul a:hover{background:var(--verde)}
+.nav ul a.cta{background:var(--limao);color:var(--roxo-noite)}
+</style>
+<nav class="nav" aria-label="Principal">
+  <div class="wrap">
+    <a class="nav-logo" href="#topo">BASKA</a>
+    <ul>
+      <li><a href="#sobre">Sobre</a></li>
+      <li><a href="#telas">Telas</a></li>
+      <li><a href="#elenco">Elenco</a></li>
+      <li><a class="cta" href="#jogar">Baixar</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ================= HERÓI (imita o menu principal do jogo) ================= -->
+<style>
+.hero{position:relative;overflow:hidden;isolation:isolate;
+  /* fundo: roxo com retícula (bolinhas de mangá) */
+  background:
+    radial-gradient(circle,rgba(255,255,255,.13) 1.6px,transparent 2px) 0 0/12px 12px,
+    linear-gradient(160deg,#3b1a66 0%,var(--roxo-noite) 70%)}
+/* estilhaços verde-limão e lavanda atrás do personagem */
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;
+  background:
+    linear-gradient(115deg,transparent 52%,var(--limao) 52% 54.5%,transparent 54.5% 58%,var(--lavanda) 58% 62%,transparent 62%),
+    linear-gradient(115deg,transparent 70%,var(--verde) 70% 100%);opacity:.9}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);align-items:end;gap:24px;padding:clamp(24px,4vw,48px) max(5vw,16px) 0;min-height:min(86vh,760px)}
+.hero-txt{align-self:center;padding-bottom:40px}
+
+/* Logo BASKA feito em CSS: itálico, preenchimento branco→lavanda, sombra roxa em degraus e contorno limão */
+.logo{font:700 clamp(72px,13vw,168px)/.9 "Pixelify Sans";font-style:italic;letter-spacing:2px;
+  color:var(--branco);background:linear-gradient(180deg,#fff 0 45%,#d9ccff 45% 70%,var(--limao) 70%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  filter:drop-shadow(3px 3px 0 var(--roxo)) drop-shadow(3px 3px 0 var(--roxo)) drop-shadow(4px 4px 0 #1b0b33) drop-shadow(-2px -2px 0 var(--limao))}
+.plate{display:inline-block;margin:14px 0 26px;padding:6px 28px;background:var(--roxo-escuro);color:var(--limao);font:500 20px "Pixelify Sans";transform:skewX(-14deg);box-shadow:6px 6px 0 #0006}
+.plate span{display:inline-block;transform:skewX(14deg)}
+
+/* Opções do menu (botões) com a seta amarela aparecendo na selecionada */
+.menu{list-style:none;margin:0;padding:0;display:grid;gap:8px;max-width:520px}
+.menu a{position:relative;display:block;padding:10px 18px 8px 48px;text-decoration:none;background:linear-gradient(90deg,#2a1546ee,#2a154688);clip-path:polygon(0 0,100% 0,96% 100%,0 100%);transition:background .15s,padding .15s}
+.menu b{display:block;font:500 clamp(26px,3.4vw,38px) "Pixelify Sans"}
+.menu small{font-size:19px;color:var(--lavanda)}
+.menu a::before{content:"";position:absolute;left:14px;top:50%;width:22px;height:26px;margin-top:-13px;background:var(--amarelo);clip-path:polygon(0 0,100% 50%,0 100%);opacity:0;transition:opacity .15s}
+.menu a:hover,.menu a:focus-visible,.menu a.on{background:var(--verde);padding-left:56px}
+.menu a:hover::before,.menu a:focus-visible::before,.menu a.on::before{opacity:1;animation:pisca .7s steps(2) infinite}
+.menu a:hover small,.menu a.on small{color:var(--branco)}
+@keyframes pisca{50%{transform:translateX(5px)}}
+
+.hero-img{position:relative;align-self:end}
+.hero-img img{width:100%;max-height:80vh;object-fit:contain;object-position:bottom;filter:drop-shadow(10px 6px 0 #0007)}
+/* brilhinhos em cruz, como os do logo do jogo */
+.spark{position:absolute;width:26px;height:26px;background:linear-gradient(#fff,#fff) center/4px 100% no-repeat,linear-gradient(#fff,#fff) center/100% 4px no-repeat;animation:brilho 1.6s steps(3) infinite}
+@keyframes brilho{50%{opacity:.2;transform:scale(.6)}}
+.credit{position:absolute;right:max(5vw,16px);bottom:12px;font-size:18px;color:var(--amarelo);text-shadow:2px 2px 0 #000}
+@media(max-width:760px){
+  .hero .wrap{grid-template-columns:1fr;min-height:0}
+  .hero-txt{padding-bottom:56px}
+  .credit{right:16px;bottom:8px}
+  .hero-img{order:-1;max-width:340px;margin:0 auto}
+}
+</style>
+<header class="hero" id="topo">
+  <div class="wrap">
+    <div class="hero-txt">
+      <h1 class="logo">BASKA</h1>
+      <div class="plate"><span>BASQUETE DE RUA</span></div>
+      <ul class="menu">
+        <!-- TROQUE o href de "Jogar agora" pelo link do jogo (itch.io, Vercel, download...) -->
+        <li><a class="on" href="#jogar"><b>Baixar agora</b><small>Pra Windows. Entra na quadra.</small></a></li>
+        <li><a href="#telas"><b>Ver telas</b><small>A cidade, as quadras e as partidas.</small></a></li>
+        <li><a href="#elenco"><b>Elenco</b><small>Seu time e quem está te esperando.</small></a></li>
+      </ul>
+    </div>
+    <div class="hero-img">
+      <img src="img/protagonista.webp" alt="Protagonista do BASKA: camisa 11 verde, cabelo roxo, taco nas costas e bola na mão" width="900" height="1119">
+      <i class="spark" style="top:6%;right:8%"></i>
+      <i class="spark" style="top:22%;left:4%;animation-delay:.5s"></i>
+    </div>
+  </div>
+  <p class="credit">CRIADO POR CRYZZBOY</p>
+</header>
+
+<!-- ================= SOBRE O JOGO ================= -->
+<style>
+.sobre .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,4vw,56px);align-items:center}
+/* Moldura de TV de tubo: cantos arredondados, linhas de varredura e vinheta */
+.crt{position:relative;border-radius:22px;overflow:hidden;border:10px solid #0c0616;box-shadow:0 0 0 4px var(--roxo),12px 12px 0 #0009}
+.crt img{width:100%;image-rendering:pixelated}
+.crt::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:repeating-linear-gradient(0deg,rgba(0,0,0,.18) 0 2px,transparent 2px 4px),radial-gradient(ellipse at center,transparent 60%,rgba(0,0,0,.55))}
+.titulo-secao{font-size:clamp(34px,5vw,52px);margin-bottom:18px;color:var(--branco);text-shadow:4px 4px 0 var(--roxo)}
+.titulo-secao em{font-style:normal;color:var(--limao)}
+.sobre p{margin:0 0 14px;max-width:60ch;color:#e4dcff}
+/* "Moral": barra de progresso no estilo das placas do mapa */
+.moral{margin-top:22px;display:grid;gap:6px}
+.moral div{display:flex;align-items:center;gap:10px;font:500 17px "Pixelify Sans"}
+@media(max-width:760px){.sobre .wrap{grid-template-columns:1fr}}
+.moral span{padding:4px 14px;transform:skewX(-14deg);box-shadow:4px 4px 0 #0008}
+</style>
+<section class="band sobre" id="sobre">
+  <div class="wrap">
+    <div class="crt"><img src="img/tela-titulo.webp" alt="Tela de título do BASKA numa TV de tubo: Pressione start para começar" loading="lazy" width="1274" height="700"></div>
+    <div>
+      <h2 class="titulo-secao">Na rua, <em>respeito</em> se ganha na quadra.</h2>
+      <!-- EDITE este texto com a sua descrição do jogo -->
+      <p>BASKA é um jogo de basquete de rua em pixel art. Você começa como um zé-ninguém, anda pela cidade, encara as gangues que dominam cada quadra e vai juntando grana e moral partida a partida.</p>
+      <p>Cada quadra tem dono. Ganhe o desafio, recrute jogadores especiais e volte para o seu quarto para descansar e salvar o progresso.</p>
+      <div class="moral" aria-label="Exemplo de evolução da moral">
+        <div><span style="background:var(--roxo-escuro);color:#ff7b8a">MORAL: ZERO À ESQUERDA</span></div>
+        <div><span style="background:var(--vermelho)">MORAL: RESPEITADO</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= DESTAQUES ================= -->
+<style>
+.destaques{background:var(--verde);color:var(--roxo-noite);position:relative;
+  background-image:linear-gradient(115deg,rgba(255,255,255,.08) 0 25%,transparent 25% 50%,rgba(255,255,255,.08) 50% 75%,transparent 75%);background-size:120px 120px}
+.destaques .titulo-secao{color:var(--branco);text-shadow:4px 4px 0 var(--verde-escuro)}
+.grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
+.card{background:var(--roxo-noite);color:var(--branco);clip-path:polygon(0 0,100% 0,100% 92%,94% 100%,0 100%);box-shadow:8px 8px 0 #0005}
+.card img{width:100%;aspect-ratio:16/10;object-fit:cover;image-rendering:pixelated}
+.card div{padding:14px 18px 22px}
+.card h3{font-size:24px;color:var(--limao);margin-bottom:6px}
+.card p{margin:0;font-size:19px;color:#d8ceff}
+</style>
+<section class="band destaques" aria-labelledby="t-dest">
+  <div class="wrap">
+    <h2 class="titulo-secao" id="t-dest">O que te espera</h2>
+    <div class="grid4">
+      <article class="card"><img src="img/mapa.webp" alt="Mapa da cidade com marcadores das quadras" loading="lazy"><div><h3>Mapa da cidade</h3><p>Ruas, praças e quadras espalhadas pela ilha. Escolha onde quer arrumar briga.</p></div></article>
+      <article class="card"><img src="img/intro-partida.webp" alt="Abertura de partida: Greenday Tigers contra Bullynadores no Parque" loading="lazy"><div><h3>Desafios de quadra</h3><p>Cada local tem um time dono do pedaço. Rodada a rodada, tome a quadra deles.</p></div></article>
+      <article class="card"><img src="img/partida-ginasio.webp" alt="Partida no ginásio com barra de vida e cronômetro" loading="lazy"><div><h3>Partidas frenéticas</h3><p>Tempo correndo, barra de vida e bola disputada no braço. Aqui não tem juiz bonzinho.</p></div></article>
+      <article class="card"><img src="img/quarto.webp" alt="Protagonista no seu quarto em pixel art" loading="lazy"><div><h3>Seu canto</h3><p>Volte pro quarto, descanse e salve. Gaste a grana que ganhou nas quadras.</p></div></article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= GALERIA DE TELAS (carrossel) ================= -->
+<style>
+.galeria-topo{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.setas{display:flex;gap:10px}
+.setas button{width:52px;height:48px;border:0;cursor:pointer;background:var(--limao);color:var(--roxo-noite);font:700 24px "Pixelify Sans";transform:skewX(-12deg);box-shadow:4px 4px 0 #0008}
+.setas button:active{transform:skewX(-12deg) translate(2px,2px);box-shadow:2px 2px 0 #0008}
+.trilho{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 4px 22px;scrollbar-color:var(--roxo) transparent}
+.trilho figure{flex:0 0 min(82%,820px);margin:0;scroll-snap-align:center}
+.trilho figcaption{margin-top:10px;display:inline-block;padding:4px 16px;background:var(--roxo-escuro);color:var(--amarelo);font:500 17px "Pixelify Sans";transform:skewX(-12deg)}
+</style>
+<section class="band" id="telas" aria-labelledby="t-telas">
+  <div class="wrap">
+    <div class="galeria-topo">
+      <h2 class="titulo-secao" id="t-telas" style="margin:0">Telas do jogo</h2>
+      <div class="setas"><button id="ant" aria-label="Tela anterior">◀</button><button id="prox" aria-label="Próxima tela">▶</button></div>
+    </div>
+    <!-- As figuras são geradas pelo script no fim da página a partir da lista TELAS -->
+    <div class="trilho" id="trilho" tabindex="0" aria-label="Galeria de telas"></div>
+  </div>
+</section>
+
+<!-- ================= ELENCO (cartas estilo Persona) ================= -->
+<style>
+.elenco{background:
+  radial-gradient(circle,rgba(170,240,44,.12) 1.6px,transparent 2px) 0 0/14px 14px,var(--roxo-escuro)}
+.cartas{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:22px}
+.carta{position:relative;height:400px;overflow:hidden;cursor:default;clip-path:polygon(0 0,100% 0,100% 100%,0 100%);transition:transform .2s}
+.carta:hover{transform:translateY(-6px) rotate(-1deg)}
+/* fundo de cada carta: cor do time + faixa diagonal */
+.carta .fundo{position:absolute;inset:0;background:linear-gradient(120deg,var(--c1) 0 55%,var(--c2) 55% 62%,var(--c1) 62%)}
+.carta img{position:absolute;left:50%;top:14px;width:112%;height:auto;max-width:none;transform:translateX(-50%);filter:drop-shadow(6px 4px 0 #0006);transition:transform .25s}
+.carta:hover img{transform:translateX(-50%) scale(1.04)}
+.carta .numero{position:absolute;top:6px;right:12px;font:700 64px "Pixelify Sans";color:#ffffff40}
+.carta .nome{position:absolute;left:0;right:0;bottom:0;padding:10px 14px 12px;background:var(--roxo-noite);border-top:4px solid var(--c2)}
+.carta .nome small{display:block;font-size:17px;color:var(--lavanda)}
+.carta .nome b{font:700 24px "Pixelify Sans";color:var(--amarelo)}
+</style>
+<section class="band elenco" id="elenco" aria-labelledby="t-elenco">
+  <div class="wrap">
+    <h2 class="titulo-secao" id="t-elenco">Elenco</h2>
+    <!-- Cartas geradas pelo script a partir da lista ELENCO -->
+    <div class="cartas" id="cartas"></div>
+  </div>
+</section>
+
+<!-- ================= FAIXA "VS" + JOGAR ================= -->
+<style>
+.vs{position:relative;overflow:hidden;padding:clamp(40px,6vw,80px) 0;
+  background:linear-gradient(115deg,var(--roxo) 0 18%,var(--limao) 18% 20%,var(--verde) 20% 34%,transparent 34%),url("img/partida-parque.webp") center/cover;image-rendering:pixelated}
+.vs::before{content:"";position:absolute;inset:0;background:#170b29aa}
+.faixa{position:relative;display:block;width:fit-content;max-width:94%;padding:8px clamp(18px,4vw,48px);font:700 clamp(34px,7vw,84px)/1 "Pixelify Sans";text-shadow:4px 4px 0 #1b0b33;box-shadow:8px 8px 0 #0008}
+.faixa.a{background:var(--verde);border-top:6px solid var(--limao);clip-path:polygon(0 0,100% 0,97% 100%,0 100%)}
+.faixa.b{margin:14px 0 0 auto;background:var(--vermelho);border-top:6px solid #ff7b8a;clip-path:polygon(3% 0,100% 0,100% 100%,0 100%)}
+.versus{position:relative;text-align:center;font:700 clamp(28px,4vw,44px) "Pixelify Sans";color:var(--amarelo);margin:10px 0}
+.jogar{position:relative;max-width:760px;margin:40px auto 0;padding:24px clamp(18px,3vw,32px);background:var(--roxo-noite);border:4px solid var(--limao);box-shadow:10px 10px 0 #000a;text-align:center}
+.jogar h2{font-size:clamp(30px,4vw,44px);margin-bottom:8px}
+.jogar p{margin:0 0 18px;color:#d8ceff}
+.btn{display:inline-block;padding:14px 34px;background:var(--amarelo);color:var(--roxo-noite);font:700 26px "Pixelify Sans";text-decoration:none;transform:skewX(-12deg);box-shadow:6px 6px 0 var(--roxo)}
+.btn:hover{background:var(--limao)}
+/* dois botões de download lado a lado (empilham no celular) */
+.downloads{display:flex;justify-content:center;gap:18px;flex-wrap:wrap}
+.btn small{display:block;font:400 18px "VT323",monospace;opacity:.85}
+.btn.alt{background:var(--lavanda)}
+.btn.alt:hover{background:var(--limao)}
+.info{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:18px;font:500 16px "Pixelify Sans"}
+.info span{padding:4px 12px;background:var(--roxo-escuro);color:var(--lavanda)}
+</style>
+<section class="vs" id="jogar" aria-labelledby="t-jogar">
+  <div class="faixa a">GREENDAY TIGERS</div>
+  <p class="versus">VS</p>
+  <div class="faixa b">VOCÊ?</div>
+  <div class="jogar band" style="padding-block:24px">
+    <h2 id="t-jogar">Pressione start</h2>
+    <p>Bota o tênis, pega a bola e vai pra rua.</p>
+    <!-- BOTÕES DE DOWNLOAD
+         Os arquivos ficam na pasta downloads/. Ao lançar uma versão nova, substitua os arquivos
+         (mantendo os mesmos nomes) e atualize o tamanho no <small>.
+         Se preferir hospedar fora (GitHub Releases, itch.io), troque o href pelo link e apague o atributo download. -->
+    <div class="downloads">
+      <a class="btn" href="downloads/Baska-Instalador.exe" download>BAIXAR INSTALADOR<small>Windows · .exe · 34 MB</small></a>
+      <a class="btn alt" href="downloads/Baska-Portatil.zip" download>BAIXAR VERSÃO ZIP<small>Sem instalar · .zip · 21 MB</small></a>
+    </div>
+    <!-- EDITE as informações abaixo (plataforma, status, controles) -->
+    <div class="info"><span>WINDOWS</span><span>EM DESENVOLVIMENTO</span><span>ENTER: ESCOLHER · ESC: VOLTAR</span></div>
+    <p style="margin:14px 0 0;font-size:18px">Versão ZIP: extraia a pasta e abra o executável do jogo.</p>
+  </div>
+</section>
+
+<!-- ================= RODAPÉ ================= -->
+<style>
+.rodape{background:#08040f;border-top:4px solid var(--roxo);padding:32px max(5vw,16px)}
+.rodape .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.rodape img{width:220px;height:auto;image-rendering:pixelated}
+.redes{display:flex;gap:10px;flex-wrap:wrap}
+.redes a{padding:6px 14px;background:var(--roxo-escuro);text-decoration:none;font:500 17px "Pixelify Sans";transform:skewX(-12deg)}
+.redes a:hover{background:var(--verde)}
+.rodape p{width:100%;margin:8px 0 0;font-size:17px;color:#8f7fb8}
+</style>
+<footer class="rodape">
+  <div class="wrap">
+    <img src="img/logo-cryzzboy.webp" alt="CryzzBoy Games" width="750" height="390" loading="lazy">
+    <div class="redes">
+      <a href="https://www.instagram.com/cryzz.boy.00/">Instagram</a>
+      <a href="https://github.com/CryzzBoy01">GitHub</a>
+      <a href="https://www.linkedin.com/in/crystian-pereira-de-almeida-4a78032b2">LinkedIn</a>
+    </div>
+    <p>© 2026 CryzzBoy Games · BASKA é um jogo independente feito por Crystian Pereira de Almeida.</p>
+  </div>
+</footer>
+
+<script>
+{
+  /* ===== LISTA DE TELAS DA GALERIA =====
+     Para adicionar uma tela: coloque a imagem na pasta img/ e acrescente uma linha aqui. */
+  const TELAS = [
+    ['menu.webp',           'Menu principal'],
+    ['mapa-el-hierro.webp', 'Desafio: Iron Maiden Madrid e o El Hierro'],
+    ['intro-partida.webp',  'Parque: Greenday Tigers x Bullynadores'],
+    ['partida-parque.webp', 'Partida no parque'],
+    ['partida-ginasio.webp','Partida no ginásio'],
+    ['mapa.webp',           'Mapa da cidade'],
+    ['treino.webp',         'Treino com o time'],
+    ['quarto.webp',         'Seu quarto'],
+  ];
+
+  /* ===== LISTA DO ELENCO =====
+     [imagem, função (texto pequeno), nome, número de fundo, cor do fundo, cor da faixa] */
+  const ELENCO = [
+    ['protagonista.webp',  'Protagonista',          'Camisa 11',      '11', '#1fb55c', '#aaf02c'],
+    ['pivo-3.webp',        'Pivô',                  'Camisa 3',       '3',  '#0d6b38', '#aaf02c'],
+    ['armador-7.webp',     'Armador',               'Camisa 7',       '7',  '#1fb55c', '#a990e6'],
+    ['el-hierro.webp',     'Jogador especial · Iron Maiden Madrid', 'El Hierro', '11', '#d22a3c', '#6a2fd1'],
+    ['irmaos-walker.webp', 'Rivais',                'Irmãos Walker',  '',   '#2b3fb8', '#f5f2ff'],
+  ];
+
+  // Monta a galeria
+  const trilho = document.getElementById('trilho');
+  trilho.innerHTML = TELAS.map(([img, legenda]) =>
+    `<figure><div class="crt"><img src="img/${img}" alt="${legenda}" loading="lazy"></div><figcaption>${legenda}</figcaption></figure>`
+  ).join('');
+
+  // Botões e setas do teclado da galeria
+  const passo = dir => {
+    const figs = [...trilho.children];
+    const centro = trilho.scrollLeft + trilho.clientWidth / 2;
+    let atual = figs.findIndex(f => f.offsetLeft + f.offsetWidth > centro);
+    if (atual < 0) atual = figs.length - 1;
+    const alvo = figs[Math.max(0, Math.min(figs.length - 1, atual + dir))];
+    trilho.scrollTo({ left: alvo.offsetLeft - (trilho.clientWidth - alvo.offsetWidth) / 2, behavior: 'smooth' });
+  };
+  document.getElementById('ant').addEventListener('click', () => passo(-1));
+  document.getElementById('prox').addEventListener('click', () => passo(1));
+  trilho.addEventListener('keydown', e => {
+    if (e.key === 'ArrowLeft') { e.preventDefault(); passo(-1); }
+    if (e.key === 'ArrowRight') { e.preventDefault(); passo(1); }
+  });
+
+  // Monta as cartas do elenco
+  document.getElementById('cartas').innerHTML = ELENCO.map(([img, funcao, nome, num, c1, c2]) =>
+    `<article class="carta" style="--c1:${c1};--c2:${c2}">
+       <div class="fundo"></div><span class="numero">${num}</span>
+       <img src="img/${img}" alt="${nome}" loading="lazy">
+       <div class="nome"><small>${funcao}</small><b>${nome}</b></div>
+     </article>`
+  ).join('');
+
+  // Menu do herói: só uma opção fica "selecionada" (seta amarela) por vez, como no jogo
+  const itens = document.querySelectorAll('.menu a');
+  itens.forEach(a => a.addEventListener('mouseenter', () => {
+    itens.forEach(b => b.classList.remove('on'));
+    a.classList.add('on');
+  }));
+}
+</script>
+</body>
+</html>
