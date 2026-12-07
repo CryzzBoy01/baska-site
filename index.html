@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BASKA | Basquete de rua</title>
-<meta name="description" content="BASKA: basquete de rua em pixel art. Explore a cidade, desafie as gangues das quadras e ganhe respeito.">
+<meta name="description" content="BASKA V2: basquete de rua em pixel art. Explore a cidade e o Distrito Comercial, desafie os times nas quadras deles, salve o Distrito no Torneio do Shopping do Porto e enfrente a Divindade do Baska.">
 <!-- Fontes: Pixelify Sans (títulos e interface) e VT323 (textos), as duas pixeladas como a UI do jogo -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -61,6 +61,7 @@ h1,h2,h3{font-family:"Pixelify Sans",sans-serif;margin:0;line-height:1.05;text-w
     <a class="nav-logo" href="#topo">BASKA</a>
     <ul>
       <li><a href="#sobre">Sobre</a></li>
+      <li><a href="#v2">Novidades V2</a></li>
       <li><a href="#telas">Telas</a></li>
       <li><a href="#elenco">Elenco</a></li>
       <li><a class="cta" href="#jogar">Baixar</a></li>
@@ -118,10 +119,11 @@ h1,h2,h3{font-family:"Pixelify Sans",sans-serif;margin:0;line-height:1.05;text-w
   <div class="wrap">
     <div class="hero-txt">
       <h1 class="logo">BASKA</h1>
-      <div class="plate"><span>BASQUETE DE RUA</span></div>
+      <div class="plate"><span>BASQUETE DE RUA · V2</span></div>
       <ul class="menu">
         <!-- TROQUE o href de "Jogar agora" pelo link do jogo (itch.io, Vercel, download...) -->
         <li><a class="on" href="#jogar"><b>Baixar agora</b><small>Pra Windows. Entra na quadra.</small></a></li>
+        <li><a href="#v2"><b>Novidades V2</b><small>Distrito, Shopping do Porto e novos filmes.</small></a></li>
         <li><a href="#telas"><b>Ver telas</b><small>A cidade, as quadras e as partidas.</small></a></li>
         <li><a href="#elenco"><b>Elenco</b><small>Seu time e quem está te esperando.</small></a></li>
       </ul>
@@ -159,7 +161,7 @@ h1,h2,h3{font-family:"Pixelify Sans",sans-serif;margin:0;line-height:1.05;text-w
       <h2 class="titulo-secao">Na rua, <em>respeito</em> se ganha na quadra.</h2>
       <!-- EDITE este texto com a sua descrição do jogo -->
       <p>BASKA é um jogo de basquete de rua em pixel art. Você começa como um zé-ninguém, anda pela cidade, encara as gangues que dominam cada quadra e vai juntando grana e moral partida a partida.</p>
-      <p>Cada quadra tem dono. Ganhe o desafio, recrute jogadores especiais e volte para o seu quarto para descansar e salvar o progresso.</p>
+      <p>Cada quadra tem dono, e cada time joga em casa, na quadra com as cores dele. Ganhe o desafio, recrute jogadores especiais e volte para o seu quarto para descansar e salvar o progresso.</p>
       <div class="moral" aria-label="Exemplo de evolução da moral">
         <div><span style="background:var(--roxo-escuro);color:#ff7b8a">MORAL: ZERO À ESQUERDA</span></div>
         <div><span style="background:var(--vermelho)">MORAL: RESPEITADO</span></div>
@@ -185,9 +187,68 @@ h1,h2,h3{font-family:"Pixelify Sans",sans-serif;margin:0;line-height:1.05;text-w
     <h2 class="titulo-secao" id="t-dest">O que te espera</h2>
     <div class="grid4">
       <article class="card"><img src="img/mapa.webp" alt="Mapa da cidade com marcadores das quadras" loading="lazy"><div><h3>Mapa da cidade</h3><p>Ruas, praças e quadras espalhadas pela ilha. Escolha onde quer arrumar briga.</p></div></article>
-      <article class="card"><img src="img/intro-partida.webp" alt="Abertura de partida: Greenday Tigers contra Bullynadores no Parque" loading="lazy"><div><h3>Desafios de quadra</h3><p>Cada local tem um time dono do pedaço. Rodada a rodada, tome a quadra deles.</p></div></article>
+      <article class="card"><img src="img/intro-partida.webp" alt="Abertura de partida: Greenday Tigers contra Bullynadores no Parque" loading="lazy"><div><h3>Desafios de quadra</h3><p>Cada local tem um time dono do pedaço. Venceu? A revanche agora só sai marcando com eles no Distrito.</p></div></article>
       <article class="card"><img src="img/partida-ginasio.webp" alt="Partida no ginásio com barra de vida e cronômetro" loading="lazy"><div><h3>Partidas frenéticas</h3><p>Tempo correndo, barra de vida e bola disputada no braço. Aqui não tem juiz bonzinho.</p></div></article>
       <article class="card"><img src="img/quarto.webp" alt="Protagonista no seu quarto em pixel art" loading="lazy"><div><h3>Seu canto</h3><p>Volte pro quarto, descanse e salve. Gaste a grana que ganhou nas quadras.</p></div></article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= NOVIDADES DA V2 ================= -->
+<style>
+.v2{background:
+  radial-gradient(circle,rgba(246,200,30,.10) 1.6px,transparent 2px) 0 0/14px 14px,
+  linear-gradient(170deg,#24103f 0%,var(--roxo-noite) 80%)}
+.v2-topo{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.v2-topo .titulo-secao{margin:0}
+.selo{display:inline-block;padding:6px 18px;background:var(--amarelo);color:var(--roxo-noite);font:700 22px "Pixelify Sans";transform:skewX(-14deg);box-shadow:5px 5px 0 var(--roxo)}
+.v2-lista{display:grid;gap:26px}
+.novo{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(18px,3vw,36px);align-items:center}
+.novo:nth-child(even) .crt{order:2}
+.novo h3{font-size:clamp(26px,3.2vw,36px);color:var(--amarelo);margin-bottom:8px;text-shadow:3px 3px 0 #000a}
+.novo h3 small{display:block;font:500 17px "Pixelify Sans";color:var(--limao);letter-spacing:1px;margin-bottom:4px}
+.novo p{margin:0 0 10px;color:#e4dcff;max-width:58ch}
+.tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.tags span{padding:3px 12px;background:var(--roxo-escuro);color:var(--lavanda);font:500 15px "Pixelify Sans";transform:skewX(-12deg)}
+@media(max-width:760px){.novo{grid-template-columns:1fr}.novo:nth-child(even) .crt{order:0}}
+</style>
+<section class="band v2" id="v2" aria-labelledby="t-v2">
+  <div class="wrap">
+    <div class="v2-topo"><h2 class="titulo-secao" id="t-v2">Novidades da <em>V2</em></h2><span class="selo">NOVA VERSÃO</span></div>
+    <div class="v2-lista">
+      <article class="novo">
+        <div class="crt"><img src="img/distrito.webp" alt="Distrito Comercial: rua de lojas com o protagonista de roupa casual e jogadores dos times derrotados" loading="lazy" width="1280" height="720"></div>
+        <div>
+          <h3><small>NOVA ÁREA</small>Distrito Comercial</h3>
+          <p>Venceu o Oxford? A rua de comércio mais antiga da cidade abre no mapa: lanchonete, loja de discos, padaria, fliperama, karaokê e a praça do café. Sem uniforme: aqui você anda de roupa casual.</p>
+          <p>Os jogadores que você derrotou estão de bobeira pela rua, cada um com a sua história. E é com eles que você marca as <b>revanches</b>.</p>
+        </div>
+      </article>
+      <article class="novo">
+        <div class="crt"><img src="img/shopping-porto.webp" alt="Partida no Shopping do Porto: quadra de mármore contra o Midas Golden States" loading="lazy" width="1280" height="720"></div>
+        <div>
+          <h3><small>NOVO DESAFIO</small>Torneio do Shopping do Porto</h3>
+          <p>O shopping novo quer transformar o Distrito em estacionamento. O único jeito de impedir: vencer o <b>Torneio de inauguração</b> contra o <b>Midas Golden States</b>, o time mais forte da região.</p>
+          <p>Lá todo mundo bate, dá rasteira e arremessa. E o capitão Carlos, camisa 14, tem Focus e uma bola sagrada dourada.</p>
+          <div class="tags"><span>MÚSICA NOVA: DYNASTY</span><span>QUADRA DE MÁRMORE</span></div>
+        </div>
+      </article>
+      <article class="novo">
+        <div class="crt"><img src="img/japao-em-campo.webp" alt="Filme Japão em campo: Greenday Tigers contra o time de camisa vermelha" loading="lazy" width="1280" height="720"></div>
+        <div>
+          <h3><small>NOVO FILME NA TV</small>Japão em campo</h3>
+          <p>Durma vendo o filme e sonhe com ele: os Tigers contra cinco titulares japoneses de camisa vermelha, cada um com a sua habilidade. Tem até um arremessador com bola própria que tira metade da sua vida.</p>
+          <div class="tags"><span>MÚSICA NOVA: RIVAL RUSH</span></div>
+        </div>
+      </article>
+      <article class="novo">
+        <div class="crt"><img src="img/vinganca-divina.webp" alt="Filme Vingança Divina: a Divindade do Baska, iluminada e com auréola, na quadra do Olimpo" loading="lazy" width="1280" height="720"></div>
+        <div>
+          <h3><small>NOVO FILME NA TV</small>Vingança Divina</h3>
+          <p>Mano a mano no Olimpo contra <b>a Divindade do Baska</b>: iluminada, com auréola, a mais rápida do jogo e com seis vezes a vida do Carlos.</p>
+          <p>A cada 10 golpes ela some... e uma sombra começa a te seguir. Quando ela cair do céu, só um drible na hora certa te salva.</p>
+        </div>
+      </article>
     </div>
   </div>
 </section>
@@ -271,11 +332,11 @@ h1,h2,h3{font-family:"Pixelify Sans",sans-serif;margin:0;line-height:1.05;text-w
          Os links apontam sempre para a release mais nova ("latest"): ao lançar uma versão nova,
          crie outra release com os arquivos com os MESMOS nomes e atualize o tamanho no <small>. -->
     <div class="downloads">
-      <a class="btn" href="https://github.com/CryzzBoy01/baska-site/releases/latest/download/Baska-Instalador.exe">BAIXAR INSTALADOR<small>Windows · .exe · 34 MB</small></a>
-      <a class="btn alt" href="https://github.com/CryzzBoy01/baska-site/releases/latest/download/Baska-Portatil.zip">BAIXAR VERSÃO ZIP<small>Sem instalar · .zip · 21 MB</small></a>
+      <a class="btn" href="https://github.com/CryzzBoy01/baska-site/releases/latest/download/Baska-Instalador.exe">BAIXAR INSTALADOR<small>V2 · Windows · .exe · 39 MB</small></a>
+      <a class="btn alt" href="https://github.com/CryzzBoy01/baska-site/releases/latest/download/Baska-Portatil.zip">BAIXAR VERSÃO ZIP<small>V2 · Sem instalar · .zip · 25 MB</small></a>
     </div>
     <!-- EDITE as informações abaixo (plataforma, status, controles) -->
-    <div class="info"><span>WINDOWS</span><span>EM DESENVOLVIMENTO</span><span>ENTER: ESCOLHER · ESC: VOLTAR</span></div>
+    <div class="info"><span>WINDOWS</span><span>VERSÃO 2</span><span>EM DESENVOLVIMENTO</span><span>ENTER: ESCOLHER · ESC: VOLTAR</span></div>
     <p style="margin:14px 0 0;font-size:18px">Versão ZIP: extraia a pasta e abra o executável do jogo.<br>Se o Windows avisar que protegeu o computador, clique em "Mais informações" e depois em "Executar assim mesmo".</p>
   </div>
 </section>
@@ -307,6 +368,10 @@ h1,h2,h3{font-family:"Pixelify Sans",sans-serif;margin:0;line-height:1.05;text-w
   /* ===== LISTA DE TELAS DA GALERIA =====
      Para adicionar uma tela: coloque a imagem na pasta img/ e acrescente uma linha aqui. */
   const TELAS = [
+    ['distrito.webp',       'V2: Distrito Comercial'],
+    ['shopping-porto.webp', 'V2: Torneio do Shopping do Porto'],
+    ['vinganca-divina.webp','V2: Vingança Divina, no Olimpo'],
+    ['japao-em-campo.webp', 'V2: Japão em campo'],
     ['menu.webp',           'Menu principal'],
     ['mapa-el-hierro.webp', 'Desafio: Iron Maiden Madrid e o El Hierro'],
     ['intro-partida.webp',  'Parque: Greenday Tigers x Bullynadores'],
@@ -325,6 +390,7 @@ h1,h2,h3{font-family:"Pixelify Sans",sans-serif;margin:0;line-height:1.05;text-w
     ['armador-7.webp',     'Armador',               'Camisa 7',       '7',  '#1fb55c', '#a990e6'],
     ['el-hierro.webp',     'Jogador especial · Iron Maiden Madrid', 'El Hierro', '11', '#d22a3c', '#6a2fd1'],
     ['irmaos-walker.webp', 'Rivais',                'Irmãos Walker',  '',   '#2b3fb8', '#f5f2ff'],
+    ['carlos.webp',        'Capitão · Midas Golden States', 'Carlos',  '14', '#6b2390', '#f6c81e'],
   ];
 
   // Monta a galeria
